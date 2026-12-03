@@ -15,7 +15,9 @@ export function checkSlot({ room, start, duration, now }) {
     return { available: false, code: 'invalid', message: 'Start must be a valid 24-hour HH:MM time.' };
   }
   if (!Number.isInteger(duration) || duration < 1 || duration > 120) {
-    return { available: false, code: 'duration', message: 'Duration must be a whole number from 1 to 120 minutes.' };
+    return { available: false, code: 'duration', message: Number.isInteger(duration) && duration > 120
+      ? `${duration} minutes exceeds the 120-minute limit. Enter 120 minutes or less.`
+      : 'Duration must be a whole number from 1 to 120 minutes.' };
   }
   if (startMinutes <= now) {
     return { available: false, code: 'past', message: 'Start must be strictly after the fixed current time of 09:00.' };
