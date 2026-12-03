@@ -29,3 +29,15 @@ test('exactly 09:00 is rejected and invalid time has its own reason', () => {
     assert.equal(checkSlot({room:makeRoom(), start, duration:60, now:FIXED_NOW}).code,expected);
   }
 });
+
+test('Practice 13 #2: explain the 121-minute limit without changing bookings', () => {
+  const room = makeRoom();
+  const before = JSON.stringify(room.bookings);
+  const actual = checkSlot({ room, start: '12:15', duration: 121, now: FIXED_NOW });
+  assert.deepEqual(actual, {
+    available: false,
+    code: 'duration',
+    message: '121 minutes exceeds the 120-minute limit. Enter 120 minutes or less.'
+  });
+  assert.equal(JSON.stringify(room.bookings), before);
+});
