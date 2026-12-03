@@ -1,0 +1,10 @@
+[
+  ["T1","12:15",60,false,"free"],
+  ["T2","11:10",30,false,"overlap"],
+  ["T3","12:15",60,true,"blocked"],
+  ["T4","12:15",0,false,"duration"],
+  ["T5","12:15",121,false,"duration"],
+  ["T6","08:59",30,false,"past"],
+  ["T7","12:00",120,false,"free"],
+  ["T8","12:15",60,false,"unchanged"]
+]
